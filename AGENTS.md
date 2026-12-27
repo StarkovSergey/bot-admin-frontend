@@ -54,7 +54,7 @@ pnpm format:check
 
 ## Деплой
 
-Render Static Site, ветка `week4`, команда сборки `pnpm build`, папка публикации `dist`.
+Render Static Site, настройки описаны в `render.yaml` (Blueprint): ветка `week4`, сборка `pnpm install --frozen-lockfile && pnpm run build`, папка публикации `dist`. Менять их нужно в файле, а не в панели Render; значение `VITE_API_URL` задаётся в панели.
 
 ## Code style
 

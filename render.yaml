@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    # Должно совпадать с именем сервиса в Render, чтобы Blueprint мог подхватить существующий сайт
+    name: bot-admin-frontend
+    runtime: static
+    branch: week4
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      # Значение задаётся в настройках Render и в репозиторий не попадает
+      - key: VITE_API_URL
+        sync: false
